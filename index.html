@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SurgiPlan</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%233b82f6'%3E%3Cpath d='M680-280q25 0 42.5-17.5T740-340q0-25-17.5-42.5T680-400q-25 0-42.5 17.5T620-340q0 25 17.5 42.5T680-280Zm-400 0q25 0 42.5-17.5T340-340q0-25-17.5-42.5T280-400q-25 0-42.5 17.5T220-340q0 25 17.5 42.5T280-280ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h200v-40q0-17 11.5-28.5T400-880h160q17 0 28.5 11.5T600-840v40h200q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Zm280-200v-80h-80v-80h80v-80h80v80h-80v80h-80Z'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="material-icons-outlined brand-icon">medical_services</span>
+                <h1>SurgiPlan</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="view-dashboard"><span class="material-icons-outlined">dashboard</span> Pizarra Digital</a>
+                <a href="#" class="nav-item" data-target="view-views"><span class="material-icons-outlined">calendar_month</span> Vistas</a>
+                <a href="#" class="nav-item" data-target="view-doctors"><span class="material-icons-outlined">people</span> Cuerpo Médico</a>
+                <a href="#" class="nav-item" data-target="view-reports"><span class="material-icons-outlined">assignment</span> Reportes</a>
+                <a href="#" class="nav-item" data-target="view-settings"><span class="material-icons-outlined">settings</span> Configuración</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">VM</div>
+                <div class="user-info">
+                    <span class="user-name">Dr. Victor Marchant</span>
+                    <span class="user-role">Coordinador</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Views Container -->
+            <div class="views-container">
+                <!-- View: Dashboard -->
+                <div id="view-dashboard" class="view-section active" style="padding: 0;">
+                    
+                    <!-- Header -->
+                    <header class="topbar" style="border-bottom: 1px solid var(--border-color); background-color: var(--bg-surface);">
+                        <div class="date-navigator">
+                            <button class="icon-btn" id="prevWeek"><span class="material-icons-outlined">chevron_left</span></button>
+                            <h2 id="currentDateRange">19 May - 01 Jun, 2026</h2>
+                            <button class="icon-btn" id="nextWeek"><span class="material-icons-outlined">chevron_right</span></button>
+                        </div>
+
+                        <div class="topbar-actions">
+                            <div class="notification-wrapper" style="position: relative;">
+                                <button class="icon-btn notification-btn" id="notificationBtn">
+                                    <span class="material-icons-outlined">notifications</span>
+                                    <span class="badge" id="notificationBadge" style="display: none;">0</span>
+                                </button>
+                                <!-- Dropdown -->
+                                <div class="notification-dropdown" id="notificationDropdown">
+                                    <div class="dropdown-header">
+                                        <h3 style="font-size: 14px; font-weight: 600; margin: 0;">Notificaciones</h3>
+                                        <button class="btn-clear-notif" id="clearNotifBtn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 12px;">Limpiar</button>
+                                    </div>
+                                    <div class="dropdown-body" id="notificationList">
+                                        <div class="empty-notif" style="padding: 16px; text-align: center; color: var(--text-secondary); font-size: 13px;">No hay notificaciones nuevas</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-secondary" id="clearBoardBtn" style="color: var(--danger); border-color: var(--danger); display: flex; align-items: center; gap: 8px;">
+                                <span class="material-icons-outlined">delete_sweep</span> Limpiar
+                            </button>
+                            <button class="btn-primary" id="autoFillBtn">
+                                <span class="material-icons-outlined">auto_fix_high</span> Auto-Completar
+                            </button>
+                        </div>
+                    </header>
+
+                    <div style="display: flex; flex: 1; overflow: hidden;">
+                        <!-- Dashboard / Board -->
+                        <div class="board-container" style="flex: 1; overflow-x: auto;">
+                            <!-- Notifications/Alerts Area -->
+                            <div id="alertArea" class="alert-area"></div>
+
+                            <div class="board-header" id="boardHeader">
+                                <!-- Generated by JS -->
+                            </div>
+
+                            <div class="board-body" id="boardBody">
+                                <!-- Rows will be generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel -->
+                        <aside class="right-panel" style="border-left: 1px solid var(--border-color); width: 300px; flex-shrink: 0; display: flex; flex-direction: column;">
+                            <div class="panel-header">
+                                <h3>Médicos Disponibles</h3>
+                                <div class="search-box">
+                                    <span class="material-icons-outlined">search</span>
+                                    <input type="text" placeholder="Buscar especialista...">
+                                </div>
+                            </div>
+                            <div class="doctors-list" id="doctorsList">
+                                <!-- Doctors will be populated here -->
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- View: Vistas -->
+                <div id="view-views" class="view-section">
+                    <!-- Top Bar of Calendar -->
+                    <div class="ext-cal-header">
+                        <div class="ext-cal-title">
+                            <h2>CALENDARIO DE TURNOS &ndash; URGENCIAS</h2>
+                        </div>
+                        <div class="ext-cal-week">
+                            SEMANA 21 AL 27 DE MAYO, 2026
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation & Filters -->
+                    <div class="ext-cal-controls">
+                        <div class="ext-cal-nav">
+                            <span class="control-label">VISTA SEMANAL</span>
+                            <div class="nav-buttons">
+                                <button class="btn-icon"><span class="material-icons-outlined">chevron_left</span></button>
+                                <button class="btn-icon"><span class="material-icons-outlined">chevron_right</span></button>
+                                <button class="btn-text">Hoy</button>
+                            </div>
+                        </div>
+                        <button class="btn-filter">
+                            <span class="material-icons-outlined">filter_alt</span> Filtros
+                        </button>
+                    </div>
+
+                    <!-- Grid System -->
+                    <div class="ext-cal-grid">
+                        <!-- Header Row -->
+                        <div class="ext-grid-header">
+                            <div class="grid-corner">PABELLÓN / TURNO</div>
+                            <div class="grid-day">LUNES<br><small>21 MAY</small></div>
+                            <div class="grid-day">MARTES<br><small>22 MAY</small></div>
+                            <div class="grid-day">MIÉRCOLES<br><small>23 MAY</small></div>
+                            <div class="grid-day">JUEVES<br><small>24 MAY</small></div>
+                            <div class="grid-day">VIERNES<br><small>25 MAY</small></div>
+                            <div class="grid-day">SÁBADO<br><small>26 MAY</small></div>
+                            <div class="grid-day">DOMINGO<br><small>27 MAY</small></div>
+                        </div>
+
+                        <!-- Body (populated by JS) -->
+                        <div class="ext-grid-body" id="extCalendarBody">
+                            <!-- JS will inject rows here based on the prototype -->
+                        </div>
+                    </div>
+
+                    <!-- Legend & Summary -->
+                    <div class="ext-cal-footer">
+                        <div class="ext-legend">
+                            <div class="legend-title">LEYENDA</div>
+                            <div class="legend-items">
+                                <div class="legend-item"><span class="color-box yellow"></span> Cobertura parcial (o cambio pendiente)</div>
+                                <div class="legend-item"><span class="color-box red"></span> Sin asignación (conflicto)</div>
+                                <div class="legend-item"><span class="color-box blue"></span> Permiso / Vacaciones</div>
+                                <div class="legend-item"><span class="color-box green"></span> Evento especial (refuerzo, capacitación)</div>
+                            </div>
+                        </div>
+
+                        <div class="ext-summary-row">
+                            <div class="ext-notes">
+                                <h4><span class="material-icons-outlined" style="font-size: 18px;">assignment</span> NOTAS IMPORTANTES</h4>
+                                <ul>
+                                    <li>Cada celda representa un turno de 8 horas.</li>
+                                    <li>Puedes hacer clic en una celda para ver detalles o reasignar.</li>
+                                    <li>Arrastra y suelta para cambiar turnos (si está permitido).</li>
+                                    <li>Los colores ayudan a identificar rápidamente situaciones especiales.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="ext-stats">
+                                <h4>RESUMEN DE LA SEMANA</h4>
+                                <div class="stats-cards">
+                                    <div class="stat-mini">
+                                        <div class="stat-icon"><span class="material-icons-outlined">groups</span></div>
+                                        <div class="stat-data">
+                                            <span class="stat-label">TOTAL TURNOS</span>
+                                            <span class="stat-num">84</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <div class="stat-icon"><span class="material-icons-outlined">medical_information</span></div>
+                                        <div class="stat-data">
+                                            <span class="stat-label">DOCTORES ASIGNADOS</span>
+                                            <span class="stat-num">24</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-mini danger">
+                                        <div class="stat-icon"><span class="material-icons-outlined">error_outline</span></div>
+                                        <div class="stat-data">
+                                            <span class="stat-label">SIN ASIGNACIÓN</span>
+                                            <span class="stat-num">2</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-mini success">
+                                        <div class="stat-icon"><span class="material-icons-outlined">event_note</span></div>
+                                        <div class="stat-data">
+                                            <span class="stat-label">EVENTOS</span>
+                                            <span class="stat-num">3</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Cuerpo Médico -->
+                <div id="view-doctors" class="view-section">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h2>Cuerpo Médico</h2>
+                            <p>Gestión de profesionales y especialidades</p>
+                        </div>
+                        <button class="btn-primary" id="openAddDoctorModalBtn">
+                            <span class="material-icons-outlined">person_add</span> Agregar Médico
+                        </button>
+                    </div>
+                    <div class="doctors-grid" id="fullDoctorsList">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- View: Reportes -->
+                <div id="view-reports" class="view-section">
+                    <div class="section-header">
+                        <h2>Reportes de Ocupación</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-title">Ocupación Semanal</div>
+                            <div class="stat-value">85%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-title">Cirugías Realizadas</div>
+                            <div class="stat-value">124</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-title">Cancelaciones</div>
+                            <div class="stat-value" style="color: var(--danger)">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Configuración -->
+                <div id="view-settings" class="view-section">
+                    <div class="section-header">
+                        <h2>Configuración del Sistema</h2>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Regla de Congelamiento (Días)</label>
+                            <input type="number" value="14" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Pabellones Operativos</label>
+                            <input type="number" value="4" class="form-control">
+                        </div>
+                        <button class="btn-primary" style="margin-top: 16px;">Guardar Cambios</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+
+
+    <!-- Modals -->
+    <div id="assignmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Asignar Pabellón</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalDetails"></p>
+                <div class="form-group">
+                    <label>Seleccionar Médico:</label>
+                    <select id="modalDoctorSelect">
+                        <option value="">-- Seleccione --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelAssign">Cancelar</button>
+                <button class="btn-primary" id="confirmAssign">Asignar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Agregar Médico -->
+    <div id="addDoctorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Nuevo Médico</h3>
+                <button class="close-btn" id="closeAddDoctorModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Nombre Completo:</label>
+                    <input type="text" id="newDoctorName" class="form-control" placeholder="Ej. Dr. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Especialidad:</label>
+                    <input type="text" id="newDoctorSpec" class="form-control" placeholder="Ej. Traumatología">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelAddDoctor">Cancelar</button>
+                <button class="btn-primary" id="confirmAddDoctor">Agregar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
